@@ -304,6 +304,14 @@ If you are an AI assistant or coding agent asked to customize Klipper on a **QID
 
 ---
 
+## ⭐ Support the Project
+
+If this config saved you a filament cut, a purge or a lost evening after a firmware update, please **[star the repository](https://github.com/pavver/qidi-q2-klipper-config/stargazers)** ⭐. Stars push it higher in GitHub and search results, so more QIDI Q2 owners find it instead of redoing the same tweaks from scratch.
+
+Found a bug or tested it on another firmware or with a QIDI Box? [Open an issue](https://github.com/pavver/qidi-q2-klipper-config/issues) or start a [discussion](https://github.com/pavver/qidi-q2-klipper-config/discussions).
+
+---
+
 ## 📄 License
 
 [GPL-3.0](LICENSE), the same license as [Klipper](https://github.com/Klipper3d/klipper). The stock QIDI files in `stock/` and the macro copies in `custom_overrides.cfg` are derived from QIDI's Klipper configuration. The fix patches Klipper's GPL-3.0 `save_variables.py`.

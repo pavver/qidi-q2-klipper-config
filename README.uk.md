@@ -304,6 +304,14 @@ Klipper читає конфіг згори донизу, і **пізніше в�
 
 ---
 
+## ⭐ Підтримати проєкт
+
+Якщо цей конфіг позбавив вас різання філаменту, продувки або втраченого вечора після оновлення прошивки, будь ласка, **[поставте зірочку репозиторію](https://github.com/pavver/qidi-q2-klipper-config/stargazers)** ⭐. Зірочки піднімають його в пошуку GitHub і Google, тож більше власників QIDI Q2 знайдуть готове рішення, а не робитимуть ті самі зміни з нуля.
+
+Знайшли баг або перевірили конфіг на іншій прошивці чи з QIDI Box? [Створіть issue](https://github.com/pavver/qidi-q2-klipper-config/issues) або напишіть у [обговореннях](https://github.com/pavver/qidi-q2-klipper-config/discussions).
+
+---
+
 ## 📄 Ліцензія
 
 [GPL-3.0](LICENSE), та сама ліцензія, що й у [Klipper](https://github.com/Klipper3d/klipper). Стокові файли QIDI в `stock/` і копії макросів у `custom_overrides.cfg` походять від конфігурації Klipper від QIDI. Виправлення змінює `save_variables.py` з Klipper, який теж під GPL-3.0.
