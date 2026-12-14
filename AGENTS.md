@@ -15,6 +15,7 @@ If a user asks you to customize Klipper on a QIDI Q2, start from `custom_overrid
 | `custom_overrides.cfg` | All tweaks. Overrides stock sections and macros. |
 | `stock/<firmware>/` | Untouched stock config folder of each QIDI firmware version (reference only, never deploy as-is). |
 | `fixes/<firmware>/` | Fixes for bugs of one firmware version (run on the printer over SSH). |
+| `docs/` | README banner: `banner.svg` (source) and `banner.png`. |
 | `README.md`, `README.uk.md` | Documentation, English and Ukrainian. Keep both in sync. |
 
 ## Rules
@@ -34,6 +35,7 @@ If a user asks you to customize Klipper on a QIDI Q2, start from `custom_overrid
 2. `diff -ru --strip-trailing-cr stock/<old>/ stock/<new>/`.
 3. For every macro copied into `custom_overrides.cfg` that changed in stock, port QIDI's change and keep the `[custom]` edits.
 4. Update the "Tested on firmware" lines in `custom_overrides.cfg` and both READMEs, and add a "What QIDI changed" section.
+5. Update the firmware version in `docs/banner.svg` and re-render `docs/banner.png` (`rsvg-convert -w 1280 -h 640`).
 
 ## Checking and deploying
 

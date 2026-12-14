@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10151d"/><stop offset="1" stop-color="#1b2533"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff7a3d" stop-opacity="0.35"/><stop offset="1" stop-color="#ff7a3d" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <!-- subtle grid -->
+  <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
+    <path d="M0 80H1280M0 160H1280M0 240H1280M0 320H1280M0 400H1280M0 480H1280M0 560H1280"/>
+    <path d="M80 0V640M160 0V640M240 0V640M320 0V640M400 0V640M480 0V640M560 0V640M640 0V640M720 0V640M800 0V640M880 0V640M960 0V640M1040 0V640M1120 0V640M1200 0V640"/>
+  </g>
+
+  <!-- text -->
+  <text x="80" y="150" font-family="Noto Sans Mono" font-size="24" fill="#ff7a3d" letter-spacing="2">KLIPPER · MOONRAKER · FLUIDD</text>
+  <text x="76" y="240" font-family="Noto Sans" font-weight="800" font-size="84" fill="#ffffff">QIDI Q2</text>
+  <text x="78" y="318" font-family="Noto Sans" font-weight="700" font-size="58" fill="#e6edf5">Klipper Config</text>
+  <text x="80" y="366" font-family="Noto Sans Mono" font-size="22" fill="#8fa3b8">firmware 01.01.03.04 · one include · stock untouched</text>
+
+  <g font-family="Noto Sans" font-size="26" fill="#d5dee8">
+    <circle cx="90" cy="431" r="6" fill="#3ddc97"/><text x="110" y="440">No filament cut &amp; purge</text>
+    <circle cx="90" cy="475" r="6" fill="#3ddc97"/><text x="110" y="484">Faster bed leveling</text>
+    <circle cx="480" cy="431" r="6" fill="#3ddc97"/><text x="500" y="440">Pause at layer</text>
+    <circle cx="480" cy="475" r="6" fill="#3ddc97"/><text x="500" y="484">Lubrication reminder</text>
+  </g>
+  <text x="80" y="570" font-family="Noto Sans Mono" font-size="22" fill="#5f7286">github.com/pavver/qidi-q2-klipper-config</text>
+
+  <!-- QIDI Q2 silhouette -->
+  <g transform="translate(830 92)" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <!-- frame: outer, inner window, chamfer lines -->
+    <path d="M14 46H336Q350 46 350 60V448Q350 462 336 462H14Q0 462 0 448V60Q0 46 14 46Z" stroke="#c3ced9" stroke-width="5" fill="#1b2533"/>
+    <rect x="46" y="84" width="258" height="342" rx="3" stroke="#8fa3b8" stroke-width="4" fill="#0e1218"/>
+    <path d="M4 50L46 84M346 50L304 84M4 458L46 426M346 458L304 426" stroke="#8fa3b8" stroke-width="3"/>
+    <!-- Z lead screws -->
+    <path d="M66 104V414M284 104V414" stroke="#3d4c5c" stroke-width="3"/>
+    <!-- X gantry rail -->
+    <path d="M54 118H296" stroke="#8fa3b8" stroke-width="6"/>
+    <path d="M54 130H296" stroke="#3d4c5c" stroke-width="2"/>
+    <!-- toolhead -->
+    <rect x="158" y="98" width="34" height="66" rx="4" stroke="#e6edf5" stroke-width="3.5" fill="#1b2533"/>
+    <path d="M168 164L175 178L182 164" stroke="#ff7a3d" stroke-width="3.5"/>
+    <!-- rear vent panel -->
+    <g stroke="#3d4c5c" stroke-width="2"><rect x="226" y="208" width="50" height="62" rx="3"/>
+      <path d="M234 222H268M234 234H268M234 246H268M234 258H268"/></g>
+    <!-- printed object -->
+    <g stroke="#ff7a3d" stroke-width="4">
+      <path d="M140 360H210"/><path d="M140 348H210"/><path d="M140 336H210"/><path d="M140 324H210"/>
+      <path d="M146 312H204"/><path d="M152 300H198"/><path d="M160 288H190"/>
+    </g>
+    <!-- bed -->
+    <rect x="70" y="366" width="210" height="14" rx="2" stroke="#e6edf5" stroke-width="3.5" fill="#1b2533"/>
+    <!-- touchscreen: landscape, sits on the top edge of the frame -->
+    <rect x="114" y="22" width="122" height="60" rx="7" stroke="#e6edf5" stroke-width="4" fill="#10151d"/>
+    <rect x="122" y="29" width="106" height="46" rx="2" fill="#16202b" stroke="none"/>
+    <path d="M136 29V75M200 29V75" stroke="#3d4c5c" stroke-width="2"/>
+    <g fill="#5f7286"><circle cx="129" cy="38" r="2.5"/><circle cx="129" cy="50" r="2.5"/><circle cx="129" cy="62" r="2.5"/></g>
+    <path d="M160 64H176V56L168 48L160 56Z" stroke="#3ddc97" stroke-width="2.5"/>
+    <g stroke="#8fa3b8" stroke-width="2.5"><path d="M207 38H221M207 50H221M207 62H218"/></g>
+  </g>
+</svg>

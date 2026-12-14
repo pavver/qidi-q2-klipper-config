@@ -1,5 +1,7 @@
 # QIDI Q2 Klipper Config, Macros & Firmware Fixes
 
+![QIDI Q2 Klipper config: no filament cut and purge, faster bed leveling, pause at layer, lubrication reminder](docs/banner.png)
+
 **English** | [Українська](README.uk.md)
 
 Klipper/Moonraker configuration for the **QIDI Q2** 3D printer (270×270 mm bed), tuned for daily single-spool printing **without a QIDI Box**: no filament cutting and purging at every print start, faster bed leveling, sane acceleration limits and a few quality-of-life helpers.
@@ -146,7 +148,7 @@ Klipper reads the config from top to bottom, and **a later definition wins**. A 
 3. **The tweaks are easy to see and to undo.** All of them sit in one file, and edits inside copied macros are marked `[custom]`. Removing the `[include ...]` line returns the printer to pure stock.
 4. **Updates are easier to check.** [`stock/01.01.03.02/`](stock/01.01.03.02/) keeps the untouched stock config folder of that firmware. After the next firmware update, a new `stock/<version>/` folder is added next to it, and one `diff` shows what QIDI changed and whether `custom_overrides.cfg` needs updating.
 
-The repository root therefore contains **only own files** (`custom_overrides.cfg`, `fixes/`, `AGENTS.md`). Everything that comes from QIDI lives in `stock/<firmware version>/`.
+The repository root therefore contains **only own files** (`custom_overrides.cfg`, `fixes/`, `docs/`, `AGENTS.md`). Everything that comes from QIDI lives in `stock/<firmware version>/`.
 
 **If you installed an older version of this repository:** do not put the old modified `printer.cfg` / `gcode_macro.cfg` back. Keep the stock files that your current firmware installed, then follow [Installation](#-installation). If you are still on an older firmware than `01.01.03.02`, note that `custom_overrides.cfg` was made from the `01.01.03.02` stock macros. It has not been tested there.
 
@@ -289,6 +291,7 @@ If you are an AI assistant or coding agent asked to customize Klipper on a **QID
 ## 📂 Repository Structure
 
 **Own files (root):**
+* `docs/` — README banner (`banner.svg` is the source, render with `rsvg-convert -w 1280 -h 640 docs/banner.svg -o docs/banner.png`).
 * `AGENTS.md` — rules and workflow for AI coding agents working on this config.
 * `custom_overrides.cfg` — **all tweaks**. Upload it next to `printer.cfg` and include it at the end of `printer.cfg`.
 * `fixes/<firmware version>/` — fixes for bugs of a specific firmware version. Each fix lives in the folder of the firmware it was made and tested for. Do not run it on other versions without checking.
