@@ -9,9 +9,9 @@ Also includes a **fix for the QIDI Q2 firmware `01.01.03.02` bug**: after the up
 All changes live in one file, [`custom_overrides.cfg`](custom_overrides.cfg), on top of the **unchanged stock QIDI config**. Because of that, QIDI's own macros and multi-color logic keep working.
 
 > [!IMPORTANT]
-> **Tested on firmware `QD_Q2_01.01.03.02`** (SOC build `01.01.03.02_20261023`).
+> **Tested on firmware `QD_Q2_01.01.03.04`.** Earlier versions of this config were tested on `01.01.03.02`.
 >
-> On a **newer firmware**, do not just copy the files. QIDI changes stock macros between releases, and `custom_overrides.cfg` contains full copies of four of them (`PRINT_START`, `CLEAR_NOZZLE`, `PRINT_END`, `G29`). First compare your new stock `gcode_macro.cfg` with [`stock/01.01.03.02/`](stock/01.01.03.02/) (see [After a firmware update](#-after-a-firmware-update)).
+> On a **newer firmware**, do not just copy the files. QIDI changes stock macros between releases, and `custom_overrides.cfg` contains full copies of six of them (`PRINT_START`, `CLEAR_NOZZLE`, `PRINT_END`, `G29`, `CANCEL_PRINT`, `prepare_filament_dry`). First compare your new stock `gcode_macro.cfg` with [`stock/01.01.03.04/`](stock/01.01.03.04/) (see [After a firmware update](#-after-a-firmware-update)).
 >
 > This config is **not** for the QIDI Plus 4 (different bed size and axis limits).
 
@@ -79,6 +79,37 @@ Everything below lives in `custom_overrides.cfg`. Edits inside copied stock macr
 ### 7. Camera at 30 FPS
 * `crowsnest.conf`: `max_fps` raised from 15 to **30**. This is the only change outside `custom_overrides.cfg`, because crowsnest has no include mechanism. It is a one-line manual edit (see [Installation](#-installation)).
 
+### 8. Adaptive Bed Mesh: Already in Stock
+* Not changed. Stock `klipper-macros-qd/KAMP_Settings.cfg` already wraps `BED_MESH_CALIBRATE` with QIDI's own adaptive mesh: on X only the width of the objects is probed, Y is always probed over the full bed. Klipper's `ADAPTIVE=1` parameter is ignored by that wrapper.
+* Needs **"Label objects"** enabled in the slicer (the `EXCLUDE_OBJECT_DEFINE` lines in the G-code). Without them the full bed is probed.
+
+### 9. Idle Timeout 30 Minutes (Stock: 12 Hours)
+* `[idle_timeout] timeout: 1800`. If the printer is left with heaters on and does nothing (for example after a failed cancel), the heaters turn off after 30 minutes instead of 12 hours.
+* `PAUSE` still sets its own 72 h timeout, so a paused print waits for you as before.
+* **Filament drying** from the touchscreen runs for up to 720 minutes with no toolhead activity. That is why stock uses 12 hours. The screen calls `prepare_filament_dry` when drying starts, and our copy of that macro sets the timeout back to 12 hours. The next `PRINT_END`/`CANCEL_PRINT` restores 30 minutes.
+
+### 10. Retract on Cancel
+* `CANCEL_PRINT` (stock copy) retracts 3 mm before lifting, so no blob is left on the model. Only while actually printing with a nozzle at 170 °C or hotter: on a paused print `PAUSE` has already retracted.
+
+### 11. Even Wear of the Nozzle Brush
+* `CLEAR_NOZZLE` wipes the nozzle at a random Y position between 281 and 288 mm instead of always at 283 (range checked on the printer against both edges of the brush), so the silicone brush wears evenly.
+
+### 12. Pause at Layer
+* `SET_PAUSE_AT_LAYER LAYER=<n>` pauses when layer `n` starts, `SET_PAUSE_NEXT_LAYER` pauses at the next layer change, `ENABLE=0` cancels. Fluidd and Mainsail show their "pause at layer" buttons when these macros exist. The macros are the same as in Mainsail's `mainsail.cfg`.
+* The slicer must report layers. In the printer profile, **Layer change G-code** must contain:
+  ```
+  SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}
+  ```
+  and the start G-code: `SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]`.
+
+### 13. Lubrication Reminder
+* `PRINT_END` and `CANCEL_PRINT` add the print time to a counter (`maint_print_hours` in `saved_variables.cfg`). After **100 printing hours** (`_MAINT_SETTINGS interval_hours`) a reminder appears after a print and on Klipper start (console + Fluidd dialog).
+* `MAINTENANCE_STATUS` shows the hours. `LUBRICATE` lowers the bed, moves the toolhead to the front and releases the X/Y motors, so you can clean and grease the X rail, Y rods and Z lead screws. `LUBRICATE_RUN` then re-homes X/Y, runs full X, Y and Z travels to spread the grease and resets the counter. `MAINTENANCE_RESET` resets it without the wizard.
+
+### 14. Extra Temperatures and Mainboard Fan
+* New temperature readouts: `Host_CPU` (printer SoC) and `toolhead` (toolhead MCU).
+* `[controller_fan board_fan]` also runs while the X/Y motors are enabled (stock: Z motors only). The X/Y drivers sit on the mainboard.
+
 ### 🧩 Using It With a QIDI Box
 The changes that matter for multi-color printing (filament cut, chute purge) check `enable_box` and keep the stock behavior when the Box is enabled. Faster leveling, `max_accel` and `M204` apply to everybody. This config was tested **without** a Box. If you use a Box, check one multi-color print before relying on it.
 
@@ -100,7 +131,7 @@ Work on an idle printer (not printing). Fluidd: `http://<printer-ip>` → **Conf
 4. In `crowsnest.conf` set `max_fps: 30` (optional).
 5. Click **Save & Restart**, or send `FIRMWARE_RESTART`.
 
-Edit **your own** `printer.cfg`, do not replace it with `stock/01.01.03.02/printer.cfg`. The `#*# SAVE_CONFIG` block at the end of every `printer.cfg` (input shaper, bed meshes, probe offset) is calibrated for one specific printer. The stock copy in this repository contains the factory values of the author's printer.
+Edit **your own** `printer.cfg`, do not replace it with `stock/01.01.03.04/printer.cfg`. The `#*# SAVE_CONFIG` block at the end of every `printer.cfg` (input shaper, bed meshes, probe offset) is calibrated for one specific printer. The stock copy in this repository contains the factory values of the author's printer.
 
 **To undo:** remove the `[include custom_overrides.cfg]` line and restart.
 
@@ -113,14 +144,28 @@ A QIDI firmware update **overwrites `printer.cfg`, `gcode_macro.cfg` and `crowsn
 1. Before changing anything, download the whole config folder from the printer (Fluidd → Configuration). Save it into this repository as `stock/<new version>/`, for example `stock/01.01.04.01/`. Leave out `MCU_ID.cfg`, `saved_variables.cfg` and backup files: they are printer-specific state, not stock files.
 2. Compare it with the previous stock version:
    ```bash
-   diff -ru --strip-trailing-cr stock/01.01.03.02/ stock/<new version>/
+   diff -ru --strip-trailing-cr stock/01.01.03.04/ stock/<new version>/
    ```
-   * If `PRINT_START`, `CLEAR_NOZZLE`, `PRINT_END` or `G29` changed, port QIDI's changes into `custom_overrides.cfg`. Otherwise this file would hide them.
+   * If `PRINT_START`, `CLEAR_NOZZLE`, `PRINT_END`, `G29`, `CANCEL_PRINT` or `prepare_filament_dry` changed, port QIDI's changes into `custom_overrides.cfg`. Otherwise this file would hide them.
    * If nothing relevant changed, you only need to re-add the `[include custom_overrides.cfg]` line.
 3. Re-run `SHAPER_CALIBRATE` and bed meshing.
 4. Check whether the [filament loading fix](#-firmware-bug-fix-filament-loading-hangs-at-step-2) is still needed. Put fixes for the new firmware into a new `fixes/<new version>/` folder.
 
 ---
+
+## 📋 What QIDI Changed in `01.01.03.04` (vs `01.01.03.02`)
+
+Found by comparing [`stock/01.01.03.02/`](stock/01.01.03.02/) and [`stock/01.01.03.04/`](stock/01.01.03.04/). Only `printer.cfg` and `klipper-macros-qd/gcode_macro.cfg` changed.
+
+**`printer.cfg`:**
+* Extruder `rotation_distance`: 53.7 → **53**. That is about **1.3 % more filament** per mm. If your flow ratio was tuned on the old firmware, check it again.
+
+**`gcode_macro.cfg`:**
+* `PRINT_START`: `BOX_PRINT_START` and the reset of `load_retry_num` / `retry_step` now run **always**, not only with a Box. Without a Box `BOX_PRINT_START` only answers `BOX is disabled.`. Ported to the copy in `custom_overrides.cfg`.
+* `EXTRUSION_AND_FLUSH` renamed to `CHECK_HOTEND_AND_FLUSH` and now ends with `WIPE_NOZZLE_DROP`. `PRINT_START` still calls the old name in the Box branch.
+* `WIPE_NOZZLE_DROP` is shorter. `TRY_INTO_EXTRUDER`, `MOVE_ANOTHER_POINT_CHANGE_FILAMENT` and `WIPE_NOZZLE_DROP` no longer start with `MOVE_TO_TRASH`.
+* New macro `FILAMENT_IN_OUT_HOTEND`.
+* `CLEAR_NOZZLE`, `PRINT_END`, `G29`, `CANCEL_PRINT` and `prepare_filament_dry` did **not** change.
 
 ## 📋 What QIDI Changed in `01.01.03.02` (vs `01.01.02.04`)
 
@@ -171,6 +216,7 @@ Also new in this firmware, outside the config: the [filament loading bug](#-firm
   ```
   The script restarts the `klipper` service (`FIRMWARE_RESTART` does not reload Python modules).
 * **Note:** A firmware update may overwrite the file. If the error returns, run the script again.
+* **Firmware `01.01.03.04`:** filament loading from the touchscreen works (tested, no `slot16` error in the console). Run the script only if the error above still appears.
 
 ---
 
@@ -207,6 +253,7 @@ On purpose, for single-spool printing. The purge line from the slicer's start G-
   * `fixes/01.01.03.02/fix_save_variable_unquoted.sh` — patch for the "Unable to parse 'slot16' as a literal" filament loading bug (run on the printer via SSH).
 
 **Stock QIDI files (`stock/<firmware version>/`):**
+* [`stock/01.01.03.04/`](stock/01.01.03.04/) — the same for firmware `QD_Q2_01.01.03.04`, downloaded from the printer right after the update.
 * [`stock/01.01.03.02/`](stock/01.01.03.02/) — the complete, untouched config folder installed by firmware `QD_Q2_01.01.03.02`: `printer.cfg`, `klipper-macros-qd/`, `KAMP/`, `crowsnest.conf`, `timelapse.cfg`, `moonraker.conf`, … Used as a reference for comparing after firmware updates. Do not copy it to the printer as-is. `printer.cfg` there contains the author's factory `SAVE_CONFIG` block, and `MCU_ID.cfg` (MCU serial IDs) is deliberately not stored, because it is unique to each printer.
 * [`stock/01.01.02.04/`](stock/01.01.02.04/) — the same for the previous firmware `QD_Q2_01.01.02.04`. Taken from the first backup of this printer, before any tweaks.
 
